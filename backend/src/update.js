@@ -9,16 +9,35 @@ export const handler = async (event) => {
         const id = event.pathParameters.id;
         const data = JSON.parse(event.body);
 
+        //values that can be changed
+        const updateValues = ["name", "quantity", "price", "category"];
+        const updateParts = [];
+        const expressionAttributeValues = {};
+        const expressionAttributeNames = {};
+
+        //loop though all updatable values and new values
+        for (const val of updateValues) {
+            if (data[val] !== undefined) {
+                const attributeKey = `#${val}`;
+                const valueKey = `:${val}`;
+
+                updateParts.push(`${attributeKey} = ${valueKey}`);
+                expressionAttributeNames[attributeKey] = val;
+                expressionAttributeValues[valueKey] = data[val];
+            }
+        }
+
+        //always update updatedAt field
+        updateParts.push("#updatedAt = :updatedAt");
+        expressionAttributeNames["#updatedAt"] = "updatedAt";
+        expressionAttributeValues[":updatedAt"] = new Date().toISOString();
+
         const command = new UpdateCommand({
             TableName: process.env.TABLE_NAME,
             Key: { id },
-            UpdateExpression: "SET #name = :name",
-            ExpressionAttributeNames: {
-                "#name": "name",
-            },
-            ExpressionAttributeValues: {
-                ":name": data.name,
-            },
+            UpdateExpression: `SET ${updateParts.join(", ")}`,
+            ExpressionAttributeNames: expressionAttributeNames,
+            ExpressionAttributeValues: expressionAttributeValues,
             ReturnValues: "ALL_NEW",
         })
 
