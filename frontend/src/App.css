@@ -1,38 +1,48 @@
-.App {
-  text-align: center;
+#app-main-div-container{
+  width: 100%;
+  display: grid;
+  place-items: center;
+  padding: 1rem 0rem;
 }
 
-.App-logo {
-  height: 40vmin;
-  pointer-events: none;
+#app-title{
+  padding: 1% 2% 1% 2%;
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .App-logo {
-    animation: App-logo-spin infinite 20s linear;
-  }
+table {
+  border-collapse: collapse;
+  width: 95%;
+}
+th, td {
+  border: 1px solid #ccc;
+  padding: 0.3rem 1rem;
+  text-align: left;
+}
+tr:nth-child(even) td {
+  background-color: #f9f9f9;
+}
+tr:hover td {
+  background-color: #e0f7fa;
 }
 
-.App-header {
-  background-color: #282c34;
-  min-height: 100vh;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  font-size: calc(10px + 2vmin);
-  color: white;
+.app-table-name-column{
+  width: 50%;
 }
-
-.App-link {
-  color: #61dafb;
+.app-table-quantity-column{
+  width: 12.5%;
 }
-
-@keyframes App-logo-spin {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
+.app-table-price-column{
+  width: 12.5%;
+}
+.app-table-category-column{
+  width: 22%;
+}
+.app-table-edit-column{
+  width: 3%;
+  padding: 0px 0px;
+}
+.app-table-edit-btn{
+  padding: 0px 0px;
+  width: 100%;
+  height: 100%;
 }
