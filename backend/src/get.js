@@ -4,6 +4,11 @@ import { DynamoDBDocumentClient, GetCommand, ScanCommand } from "@aws-sdk/lib-dy
 const client = new DynamoDBClient({});
 const docClient = DynamoDBDocumentClient.from(client);
 
+const CORS_HEADERS = {
+  "Access-Control-Allow-Origin": "*",
+  "Access-Control-Allow-Credentials": false,
+};
+
 export const handler = async (event) => {
     try {
         const id = event.pathParameters?.id;
@@ -18,6 +23,7 @@ export const handler = async (event) => {
 
             return {
                 statusCode: 200,
+                headers: CORS_HEADERS,
                 body: JSON.stringify(response.Item),
             };
         //Get all items
@@ -29,6 +35,7 @@ export const handler = async (event) => {
 
             return {
                 statusCode: 200,
+                headers: CORS_HEADERS,
                 body: JSON.stringify(response.Items),
             };
         }   
@@ -36,6 +43,7 @@ export const handler = async (event) => {
         console.error("Get Error:", error);
         return {
             statusCode: 500,
+            headers: CORS_HEADERS,
             body: JSON.stringify({ error: "Could not retrieve items" }),
         };
     }
