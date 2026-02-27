@@ -93,83 +93,117 @@ function App() {
     <div id="app-main-div-container">
       <h1 id="app-title">Inventory Tracker</h1>
       {doCreateNewEntry ? (
-        <div>
-          <label>New Item: </label>
-          <input
-            value={newName}
-            onChange={(e) => setNewName(e.target.value)}
-            placeholder="New Item"
-          /><br/>
-          <label>Quantity: </label>
-          <input
-            value={newQuant}
-            type="number"
-            onChange={(e) => setNewQuant(e.target.value)}
-            placeholder="0"
-          /><br/>
-          <label>Price - USD: </label>
-          <input
-            value={newPrice}
-            type="number"
-            onChange={(e) => setNewPrice(e.target.value)}
-            placeholder="0.00"
-          /><br/>
-          <label>Category: </label>
-          <select
-            value={newCat}
-            onChange={(e) => setNewCat(e.target.value)}
-            placeholder="Item Category"
-          >
-            <option value="" key={0} hidden>--Please choose a Category--</option>
-            {CATEGORIES.map((cat, idx) => (
-              <option value={cat} key={idx+1}>{cat}</option>
-            ))}
-          </select><br/>
-          <button onClick={handleCreate}>Add</button>
-          <button onClick={handleNewItemCancel}>Close</button>
+        <div className="creation-table-container">
+          <table>
+            <tbody>
+              <tr>
+                <td className="creation-table-label-cell">New Item: </td>
+                <td className="app-table-interaction-cell creation-table-input-cell">
+                  <input
+                    value={newName}
+                    className="app-table-inputs"
+                    onChange={(e) => setNewName(e.target.value)}
+                    placeholder="New Item"
+                  />
+                </td>
+              </tr>
+              <tr>
+                <td>Quantity: </td>
+                <td className="app-table-interaction-cell">
+                  <input
+                    value={newQuant}
+                    type="number"
+                    className="app-table-inputs"
+                    onChange={(e) => setNewQuant(e.target.value)}
+                    placeholder="0"
+                  />
+                </td>
+              </tr>
+              <tr>
+                <td>Price - USD: </td>
+                <td className="app-table-interaction-cell">
+                  <input
+                    value={newPrice}
+                    type="number"
+                    className="app-table-inputs"
+                    onChange={(e) => setNewPrice(e.target.value)}
+                    placeholder="0.00"
+                  />
+                </td>
+              </tr>
+              <tr>
+                <td>Category: </td>
+                <td className="app-table-interaction-cell">
+                  <select
+                    value={newCat}
+                    className="app-table-inputs"
+                    onChange={(e) => setNewCat(e.target.value)}
+                    placeholder="Item Category"
+                  >
+                    <option value="" key={0} hidden>--Please choose a Category--</option>
+                    {CATEGORIES.map((cat, idx) => (
+                      <option value={cat} key={idx+1}>{cat}</option>
+                    ))}
+                  </select>
+                </td>
+              </tr>
+              <tr>
+                <td className="creation-table-btn-cell" colSpan={2}>
+                  <div className="creation-table-btn-container">
+                    <button className="app-table-secondary-btn" onClick={handleNewItemCancel}>Close</button>
+                    <button className="app-table-secondary-btn" onClick={handleCreate}>Add</button>
+                  </div>
+                </td>
+              </tr>
+            </tbody>
+          </table>
         </div>
       ): (
-        <div>
-          <button onClick={() => setDoCreateNewEntry(true)}>Create New Entry</button>
+        <div className="creation-table-open-container">
+          <button className="creation-table-open-btn" onClick={() => setDoCreateNewEntry(true)}>Create New Entry</button>
         </div>
       )}
-      <table class="app-table">
-        <tbody class="app-table-body">
-          <tr class="app-table-row">
-            <th class="app-table-name-column">Item</th>
-            <th class="app-table-quantity-column">Quantity</th>
-            <th class="app-table-price-column">Price</th>
-            <th class="app-table-category-column">Category</th>
-            <th class="app-table-edit-column"></th>
+      <table>
+        <tbody>
+          <tr>
+            <th className="app-table-name-cell">Item</th>
+            <th className="app-table-quantity-cell">Quantity</th>
+            <th className="app-table-price-cell">Price (USD)</th>
+            <th className="app-table-category-cell">Category</th>
+            <th className="app-table-interaction-cell"></th>
           </tr>
           {items.map((item) => (
             <>
               {editingId === item.id ? (
                 <React.Fragment key={item.id}>
                   <tr>
-                    <td>
+                    <td className="app-table-interaction-cell">
                       <input
                         value={editNameValue}
+                        className="app-table-inputs"
                         onChange={(e) => setEditNameValue(e.target.value)}
                       />
                     </td>
-                    <td>
+                    <td className="app-table-interaction-cell">
                       <input
                         value={editQuantValue}
                         type="number"
+                        className="app-table-inputs"
                         onChange={(e) => setEditQuantValue(e.target.value)}
                       />
                     </td>
-                    <td>
+                    <td className="app-table-interaction-cell">
                       <input
                         value={editPriceValue}
                         type="number"
+                        className="app-table-inputs"
                         onChange={(e) => setEditPriceValue(e.target.value)}
                       />
                     </td>
-                    <td>
+                    <td className="app-table-interaction-cell">
                       <select
                         value={editCatValue}
+                        className="app-table-inputs"
                         onChange={(e) => setEditCatValue(e.target.value)}
                       >
                         {CATEGORIES.map((cat, idx) => (
@@ -177,11 +211,15 @@ function App() {
                         ))}
                       </select>
                     </td>
-                    <td class="app-table-edit-column"><button class="app-table-edit-btn" onClick={() => setEditingId(null)}>Cancel</button></td>
+                    <td className="app-table-interaction-cell"><button className="app-table-btn" onClick={() => setEditingId(null)}>Cancel</button></td>
                   </tr>
                   <tr>
-                    <td><button onClick={() => handleUpdate(item.id)}>Save</button></td>
-                    <td><button onClick={() => handleDelete(item.id)}>Delete</button></td>
+                    <td className="app-table-btn-cell" colSpan={5}>
+                      <div className="app-table-btn-container">
+                        <button className="app-table-secondary-btn" onClick={() => handleUpdate(item.id)}>Save</button>
+                        <button className="app-table-secondary-btn" onClick={() => handleDelete(item.id)}>Delete</button>
+                      </div>
+                    </td>
                   </tr>
                 </React.Fragment>
               ) : (
@@ -190,7 +228,7 @@ function App() {
                   <td>{item.quantity}</td>
                   <td>{item.price}</td>
                   <td>{item.category}</td>
-                  <td class="app-table-edit-column"><button class="app-table-edit-btn" onClick={() => startEditing(item)}>Edit</button></td>
+                  <td className="app-table-interaction-cell"><button className="app-table-btn" onClick={() => startEditing(item)}>Edit</button></td>
                 </tr>
               )}
             </>
