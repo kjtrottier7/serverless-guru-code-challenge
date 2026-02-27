@@ -5,6 +5,11 @@ import { v4 as uuidv4 } from "uuid";
 const client = new DynamoDBClient({});
 const docClient = DynamoDBDocumentClient.from(client);
 
+const CORS_HEADERS = {
+  "Access-Control-Allow-Origin": "*",
+  "Access-Control-Allow-Credentials": false,
+};
+
 export const handler = async (event) => {
     try {
         const data = JSON.parse(event.body);
@@ -13,6 +18,7 @@ export const handler = async (event) => {
         if (!data.name || isNaN(Number(data.quantity)) || isNaN(Number(data.price))) {
             return {
                 statusCode: 400,
+                headers: CORS_HEADERS,
                 body: JSON.stringify({ error: "Invalid Input" }),
             }; 
         }
@@ -37,12 +43,14 @@ export const handler = async (event) => {
 
         return {
             statusCode: 200,
+            headers: CORS_HEADERS,
             body: JSON.stringify(item),
         };
     } catch (error) {
         console.error("Create Error:", error);
         return {
             statusCode: 500,
+            headers: CORS_HEADERS,
             body: JSON.stringify({ error: "Could not create item" }),
         };
     }
