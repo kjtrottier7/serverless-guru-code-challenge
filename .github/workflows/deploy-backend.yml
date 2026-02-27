@@ -28,9 +28,7 @@ jobs:
           npm install
 
       - name: Serverless login
-        run: |
-          cd backend
-          serverless config credentials --apiKey ${{ secrets.SERVERLESS_ACCESS_KEY }}
+        run: serverless config credentials --apiKey ${{ secrets.SERVERLESS_ACCESS_KEY }}
 
       - name: Deploy with Serverless
         run: |
