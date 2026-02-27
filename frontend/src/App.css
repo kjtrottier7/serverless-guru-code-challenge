@@ -1,38 +1,103 @@
-.App {
-  text-align: center;
+#app-main-div-container{
+  width: 100%;
+  display: grid;
+  place-items: center;
+  padding: 1rem 0rem;
 }
 
-.App-logo {
-  height: 40vmin;
-  pointer-events: none;
+#app-title{
+  padding: 1% 2% 0% 2%;
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .App-logo {
-    animation: App-logo-spin infinite 20s linear;
-  }
+table {
+  border-collapse: collapse;
+  width: 95%;
+}
+th, td {
+  border: 1px solid #ccc;
+  padding: 0.3rem 1rem;
+  text-align: left;
+}
+tr:nth-child(even) td {
+  background-color: #f9f9f9;
+}
+tr:hover td {
+  background-color: #e0f7fa;
 }
 
-.App-header {
-  background-color: #282c34;
-  min-height: 100vh;
+.creation-table-open-container{
+  width: 40%;
+  margin-bottom: 1rem;
   display: flex;
-  flex-direction: column;
-  align-items: center;
   justify-content: center;
-  font-size: calc(10px + 2vmin);
-  color: white;
+}
+.creation-table-open-btn{
+  padding: 0.4rem 0.50rem;
+  font-size: 0.95rem;
+  cursor: pointer;
 }
 
-.App-link {
-  color: #61dafb;
+.creation-table-container{
+  width: 40%;
+  margin-bottom: 1rem;;
+}
+.creation-table-label-cell{
+  width: 30%;
+}
+.creation-table-input-cell{
+  width: 70%;
+}
+.creation-table-btn-cell{
+  padding: .4rem;
+  border: 1px solid transparent;
+}
+.creation-table-btn-container{
+  display: flex;
+  justify-content: center;
+  gap: 5vw;
 }
 
-@keyframes App-logo-spin {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
+.app-table-name-cell{
+  width: 50%;
+}
+.app-table-quantity-cell{
+  width: 12.5%;
+}
+.app-table-price-cell{
+  width: 12.5%;
+}
+.app-table-category-cell{
+  width: 22%;
+}
+.app-table-interaction-cell{
+  padding: 0;
+}
+.app-table-btn-cell{
+  padding: .4rem;
+  border-left: 1px solid transparent;
+  border-right: 1px solid transparent;
+}
+.app-table-btn-container{
+  display: flex;
+  justify-content: center;
+  gap: 15vw;
+}
+.app-table-btn {
+  width: 65px;
+  padding: 0.4rem 0.50rem;
+  font-size: 0.95rem;
+  cursor: pointer;
+}
+.app-table-secondary-btn {
+  width: 80px;
+  padding: 0.4rem 0.50rem;
+  font-size: 0.95rem;
+  cursor: pointer;
+}
+.app-table-inputs{
+  flex: 1;
+  width: 100%;
+  padding: 0.4rem 0.6rem 0.4rem 1rem;
+  box-sizing: border-box;
+  font-size: 1rem;
 }

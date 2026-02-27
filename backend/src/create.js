@@ -9,10 +9,23 @@ export const handler = async (event) => {
     try {
         const data = JSON.parse(event.body);
 
+        //error check
+        if (!data.name || isNaN(Number(data.quantity)) || isNaN(Number(data.price))) {
+            return {
+                statusCode: 400,
+                body: JSON.stringify({ error: "Invalid Input" }),
+            }; 
+        }
+
+        const currentDate = new Date().toISOString()
         const item = { 
-            id: uuidv4(),
-            name: data.name,
-            createdAt: new Date().toISOString(),
+            id: uuidv4(),                           //id of item
+            name: data.name,                        //item name [string]
+            quantity: data.quantity || 0,           //item quantity [int] (default 0)
+            price: data.price || 0,                 //item price [float] (default 0)
+            category: data.category || "Other",     //item category [string, dropdown] (default Other)
+            createdAt: currentDate,                 //date at time of creation
+            updatedAt: currentDate,                 //date at time of last update
         };
 
         const command = new PutCommand({
