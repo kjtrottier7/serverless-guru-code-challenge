@@ -4,6 +4,11 @@ import { DynamoDBDocumentClient, UpdateCommand } from "@aws-sdk/lib-dynamodb";
 const client = new DynamoDBClient({});
 const docClient = DynamoDBDocumentClient.from(client);
 
+const CORS_HEADERS = {
+  "Access-Control-Allow-Origin": "*",
+  "Access-Control-Allow-Credentials": false,
+};
+
 export const handler = async (event) => {
     try {
         const id = event.pathParameters.id;
@@ -45,12 +50,14 @@ export const handler = async (event) => {
 
         return {
             statusCode: 200,
+            headers: CORS_HEADERS,
             body: JSON.stringify(response),
         };
     } catch (error) {
         console.error("Update Error:", error);
         return {
             statusCode: 500,
+            headers: CORS_HEADERS,
             body: JSON.stringify({ error: "Could not update item" }),
         };
     }
