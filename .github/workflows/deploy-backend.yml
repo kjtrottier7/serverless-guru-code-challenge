@@ -30,11 +30,6 @@ jobs:
           cd backend
           npm install
 
-      - name: Serverless login
-        run:  |
-          cd backend
-          serverless config credentials --apiKey ${{ secrets.SERVERLESS_ACCESS_KEY }}
-
       - name: Deploy with Serverless
         run: |
           cd backend
@@ -42,3 +37,4 @@ jobs:
         env:
           AWS_ACCESS_KEY_ID: ${{ secrets.AWS_ACCESS_KEY_ID }}
           AWS_SECRET_ACCESS_KEY: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+          SLS_ACCESS_KEY: ${{ secrets.SLS_ACCESS_KEY }}
